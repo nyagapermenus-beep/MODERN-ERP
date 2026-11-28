@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance & M-Pesa | NexusCore Enterprise ERP</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge">N</div>
+        <div>
+          <div style="font-weight:800;font-size:16px;">NexusCore ERP</div>
+          <div style="font-size:11px;color:#38bdf8;">Enterprise Cloud v4.2</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-label">Core Modules</div>
+        <a href="index.html" class="nav-item"><span>&#9632;</span> Executive Dashboard</a>
+<a href="finance.html" class="nav-item active"><span>&#9632;</span> Finance & M-Pesa</a>
+<a href="inventory.html" class="nav-item"><span>&#9632;</span> Inventory & Supply Chain</a>
+<a href="hr.html" class="nav-item"><span>&#9632;</span> HR & Payroll (PAYE/NSSF)</a>
+<a href="crm.html" class="nav-item"><span>&#9632;</span> CRM & Sales Orders</a>
+<a href="portals.html" class="nav-item"><span>&#9632;</span> Role Access & Settings</a>
+
+      </nav>
+      <div class="sidebar-footer">
+        <div><strong>System Status:</strong> Online (99.98%)</div>
+        <div style="margin-top:4px;">PHP 8.2 + MySQL Ready</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="mobile-toggle" id="menuToggle">&#9776;</button>
+          <div class="search-box">
+            <input type="text" id="globalSearch" placeholder="Filter records, SKUs, invoices, staff..." />
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="pill-live">&#9679; Multi-Branch Sync Active</span>
+          <div class="user-chip">
+            <img src="assets/images/avatar-1.svg" alt="Admin" />
+            <div style="font-size:13px;">
+              <div style="font-weight:700;">System Admin</div>
+              <div style="font-size:11px;color:#64748b;">Super Controller</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        
+<div class="card-header">
+  <div>
+    <h1 style="font-size:24px;font-weight:800;">Finance, General Ledger & M-Pesa Reconciliation</h1>
+    <p style="color:#64748b;font-size:14px;">Real-time invoicing, Paybill auto-receipting, and tax compliance.</p>
+  </div>
+  <button class="btn btn-primary" onclick="openModal('invoiceModal')">+ New Tax Invoice / M-Pesa Receipt</button>
+</div>
+
+<section class="kpi-grid">
+  <div class="kpi-card"><div class="kpi-title">ACCOUNTS RECEIVABLE</div><div class="kpi-val">KES 3,420,000</div><div class="kpi-trend trend-warn">12 open invoices</div></div>
+  <div class="kpi-card"><div class="kpi-title">ACCOUNTS PAYABLE</div><div class="kpi-val">KES 1,180,000</div><div class="kpi-trend">Due within 15 days</div></div>
+  <div class="kpi-card"><div class="kpi-title">M-PESA PAYBILL FLOAT</div><div class="kpi-val">KES 2,890,500</div><div class="kpi-trend trend-up">Live Daraja API Sync</div></div>
+</section>
+
+<div class="card">
+  <div class="card-header"><h2 class="card-title">Invoices & Payment Ledger</h2></div>
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr><th>Invoice #</th><th>Customer / Account</th><th>Amount</th><th>Channel</th><th>Status</th><th>Timestamp</th></tr>
+      </thead>
+      <tbody id="invoiceTableBody">
+        <tr><td><strong>INV-8841</strong></td><td>Highland Distributors Ltd</td><td>KES 640,000</td><td>M-Pesa Paybill (QWE89KL21P)</td><td><span class="badge badge-green">Paid & Reconciled</span></td><td>Today, 14:22</td></tr>
+        <tr><td><strong>INV-8840</strong></td><td>Metro Retail Chain</td><td>KES 1,250,000</td><td>RTGS Bank Transfer</td><td><span class="badge badge-green">Paid & Reconciled</span></td><td>Today, 11:05</td></tr>
+        <tr><td><strong>INV-8839</strong></td><td>Coastal Hardware Supplies</td><td>KES 295,000</td><td>Credit (Net 30)</td><td><span class="badge badge-amber">Pending Settlement</span></td><td>Yesterday</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="invoiceModal">
+  <div class="modal-box">
+    <h3 style="margin-bottom:14px;">Create Invoice & Record Settlement</h3>
+    <form id="invoiceForm">
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Customer / Organization Name</label>
+        <input type="text" id="invClient" required placeholder="e.g. Kiambu Fresh Mart Ltd" />
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label>Amount (KES)</label>
+        <input type="number" id="invAmount" required placeholder="150000" />
+      </div>
+      <div class="form-group" style="margin-bottom:18px;">
+        <label>Payment Channel</label>
+        <select id="invMethod">
+          <option>M-Pesa STK Push / Paybill</option>
+          <option>EFT / Bank Transfer</option>
+          <option>Corporate Cheque</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button type="button" class="btn btn-light" onclick="closeModal('invoiceModal')">Cancel</button>
+        <button type="submit" class="btn btn-primary">Generate & Post to Ledger</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+      </main>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
